@@ -1,0 +1,70 @@
+{
+  "name": "dsh-acp-a2a",
+  "version": "0.1.0",
+  "description": "Zero-dependency ACP (Zed stdio JSON-RPC) and A2A v1.0.1 runtime bridge for DeepSeek Harness: serves /.well-known/agent-card.json, handles SendMessage/GetTask/CancelTask with SSE streaming and TASK_STATE_INPUT_REQUIRED, discovers remote A2A agents with SSRF protection, and bridges ACP stdio sessions with skill commands.",
+  "license": "Apache-2.0",
+  "author": "PerryLink",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./types.d.ts",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./a2a": "./src/a2a/protocol.mjs",
+    "./acp": "./src/acp/bridge.mjs",
+    "./security": "./src/security/ssrf.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "types.d.ts",
+    "README.md",
+    "README-en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis-plugin",
+    "acp",
+    "a2a",
+    "agent-card",
+    "json-rpc",
+    "perrylink"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.4.1-alpha.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0 <5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "capabilities": [
+      "network:http",
+      "stdio:jsonrpc",
+      "service:dshAcpA2a"
+    ],
+    "labels": [
+      "acp",
+      "a2a",
+      "interoperability",
+      "bridge"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --test test/*.test.mjs"
+  }
+}

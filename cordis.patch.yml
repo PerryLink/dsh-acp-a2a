@@ -1,0 +1,8 @@
+plugins:
+  dsh-acp-a2a:
+    agentName: DeepSeek Harness
+    agentDescription: DeepSeek Harness runtime exposed via ACP stdio and A2A v1.0.1
+    bindHost: 127.0.0.1
+    bindPort: 0
+    allowLoopbackOutbound: false
+    authCredentialRef: ""
