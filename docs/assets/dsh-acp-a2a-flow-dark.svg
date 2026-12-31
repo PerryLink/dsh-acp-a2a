@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="15" font-weight="700" fill="#F8FAFC">dsh-acp-a2a — ACP (Zed stdio) + A2A v1.0.1 Dual-Protocol Bridge</text>
+  <text x="28" y="54" font-size="12" fill="#94A3B8">Zero-dependency · DNS-resolved SSRF guard · Fail-closed Bearer/HMAC-SHA256 · ${credential:REF} hydration</text>
+
+  <rect x="28" y="76" width="230" height="196" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+  <text x="44" y="100" font-size="13" font-weight="700" fill="#F1F5F9">External Clients &amp; Editors</text>
+  <rect x="44" y="116" width="198" height="62" rx="7" fill="#172554" stroke="#1D4ED8"/>
+  <text x="56" y="136" font-size="11.5" font-weight="700" fill="#93C5FD">Zed / ACP Editor</text>
+  <text x="56" y="152" font-size="10.5" fill="#60A5FA">stdio NDJSON · session/prompt</text>
+  <text x="56" y="167" font-size="10.5" fill="#60A5FA">session.commands.skill</text>
+  <rect x="44" y="192" width="198" height="64" rx="7" fill="#052E16" stroke="#15803D"/>
+  <text x="56" y="212" font-size="11.5" font-weight="700" fill="#86EFAC">Remote A2A v1.0.1 Agents</text>
+  <text x="56" y="228" font-size="10.5" fill="#4ADE80">/.well-known/agent-card.json</text>
+  <text x="56" y="243" font-size="10.5" fill="#4ADE80">SendMessage · SSE · CancelTask</text>
+
+  <line x1="258" y1="147" x2="300" y2="147" stroke="#60A5FA" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="258" y1="224" x2="300" y2="224" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="304" y="76" width="320" height="196" rx="10" fill="#1E293B" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="320" y="100" font-size="13" font-weight="700" fill="#93C5FD">dsh-acp-a2a Security &amp; Protocol Core</text>
+  <rect x="320" y="114" width="288" height="44" rx="7" fill="#451A03" stroke="#B45309"/>
+  <text x="332" y="132" font-size="11.5" font-weight="700" fill="#FDE68A">Inbound Fail-Closed Auth + 413 Guard</text>
+  <text x="332" y="148" font-size="10.5" fill="#FBBF24">timingSafeEqual Bearer/HMAC · A2A-Version: 1.0</text>
+  <rect x="320" y="166" width="288" height="44" rx="7" fill="#450A0A" stroke="#DC2626"/>
+  <text x="332" y="184" font-size="11.5" font-weight="700" fill="#FECACA">Outbound DNS SSRF Guard</text>
+  <text x="332" y="200" font-size="10.5" fill="#F87171">Blocks private IPv4/IPv6/hex ::ffff · redirect: error</text>
+  <rect x="320" y="218" width="288" height="42" rx="7" fill="#172554" stroke="#2563EB"/>
+  <text x="332" y="236" font-size="11.5" font-weight="700" fill="#BFDBFE">Bounded Task Store + SSE Sanitizer</text>
+  <text x="332" y="251" font-size="10.5" fill="#93C5FD">Max 200 transitions/history/artifacts · CRLF stripped</text>
+
+  <line x1="624" y1="174" x2="664" y2="174" stroke="#60A5FA" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <rect x="668" y="76" width="264" height="196" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+  <text x="684" y="100" font-size="13" font-weight="700" fill="#F1F5F9">DeepSeek Harness Host</text>
+  <text x="684" y="128" font-size="11.5" fill="#CBD5E1">• ctx.provide('acpA2a', service)</text>
+  <text x="684" y="152" font-size="11.5" fill="#CBD5E1">• dsh-keyseam (${credential:REF})</text>
+  <text x="684" y="176" font-size="11.5" fill="#CBD5E1">• dsh-skill-graft slash commands</text>
+  <text x="684" y="200" font-size="11.5" fill="#CBD5E1">• AbortController cancellation</text>
+  <text x="684" y="224" font-size="11.5" fill="#CBD5E1">• Zero plaintext keys in config</text>
+</svg>
