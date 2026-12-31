@@ -4,6 +4,18 @@ All notable changes to `dsh-acp-a2a` are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-31
+
+### Security
+
+- Enforce DNS-resolved SSRF checks (including hex IPv4-mapped IPv6), fail-closed inbound auth, and bounded task history/transitions/artifacts.
+- Strip CR/LF from SSE fields and fix the request-body overflow race.
+
+### Changed
+
+- Expose `acpA2a` via `ctx.provide` and require credentials when `authCredentialRef` is configured.
+- Standardize 11-language READMEs, add dual-theme SVGs, and add the README sync gate.
+
 ## [0.1.1] - 2026-12-31
 
 ### Changed

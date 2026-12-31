@@ -1,6 +1,6 @@
 {
   "name": "dsh-acp-a2a",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency ACP (Zed stdio JSON-RPC) and A2A v1.0.1 runtime bridge for DeepSeek Harness: serves /.well-known/agent-card.json, handles SendMessage/GetTask/CancelTask with SSE streaming and TASK_STATE_INPUT_REQUIRED, discovers remote A2A agents with SSRF protection, and bridges ACP stdio sessions with skill commands.",
   "license": "Apache-2.0",
   "author": "PerryLink",
