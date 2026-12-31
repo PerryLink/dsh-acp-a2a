@@ -4,6 +4,7 @@
  */
 
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { lookup as dnsLookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 
 const CREDENTIAL_REF_RE = /^\$\{credential:[A-Za-z0-9._:/-]+\}$/
@@ -49,9 +50,15 @@ function classifyIpv6(rawIp) {
   if (ip.startsWith('fe8') || ip.startsWith('fe9') || ip.startsWith('fea') || ip.startsWith('feb')) {
     return { blocked: true, reason: 'link-local-fe80/10' }
   }
-  const v4Mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/)
+  const v4Mapped = ip.match(/^(?:::|0:0:0:0:0:)ffff:(\d+\.\d+\.\d+\.\d+)$/)
   if (v4Mapped) {
     return classifyIpv4(v4Mapped[1])
+  }
+  const v4HexMapped = ip.match(/^(?:::|0:0:0:0:0:)ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/)
+  if (v4HexMapped) {
+    const hi = Number.parseInt(v4HexMapped[1], 16)
+    const lo = Number.parseInt(v4HexMapped[2], 16)
+    return classifyIpv4(`${(hi >> 8) & 255}.${hi & 255}.${(lo >> 8) & 255}.${lo & 255}`)
   }
   return { blocked: false }
 }
@@ -118,6 +125,39 @@ export function assertSafeOutboundUrl(rawUrl, options = {}) {
 }
 
 /**
+ * Async SSRF check that also resolves DNS records and validates every resolved IP
+ * against private, loopback, link-local, and metadata ranges.
+ * @param {string} rawUrl
+ * @param {{ allowLoopback?: boolean, allowedHosts?: string[] }} [options]
+ * @returns {Promise<URL>}
+ */
+export async function assertSafeOutboundUrlWithDns(rawUrl, options = {}) {
+  const parsed = assertSafeOutboundUrl(rawUrl, options)
+  const allowLoopback = options.allowLoopback === true
+  const allowedHosts = new Set((options.allowedHosts || []).map((h) => h.toLowerCase()))
+  const bareHost = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '')
+  if (allowedHosts.has(bareHost) || isIP(bareHost) !== 0) {
+    return parsed
+  }
+  let records
+  try {
+    records = await dnsLookup(bareHost, { all: true })
+  } catch (err) {
+    if (err?.code === 'ENOTFOUND' || err?.code === 'EAI_AGAIN') {
+      return parsed
+    }
+    throw err
+  }
+  for (const rec of records) {
+    const res = rec.family === 6 ? classifyIpv6(rec.address) : classifyIpv4(rec.address)
+    if (res.blocked && !(allowLoopback && res.isLoopback)) {
+      throw new Error(`SSRF blocked: DNS for "${bareHost}" resolved to ${rec.address} (${res.reason})`)
+    }
+  }
+  return parsed
+}
+
+/**
  * Ensures any configured credential value uses `${credential:REF}` instead of a plaintext secret.
  * @param {string | undefined | null} value
  * @returns {boolean}
@@ -172,7 +212,12 @@ export function signHmacSha256(secret, payload) {
  */
 export function verifyInboundAuth(reqInfo, policy = {}) {
   const secret = policy.secret
-  if (!secret) return { ok: true }
+  if (!secret) {
+    if (policy.required === true) {
+      return { ok: false, reason: 'missing-auth-secret' }
+    }
+    return { ok: true }
+  }
   const mode = policy.mode || 'either'
 
   const authHeader = reqInfo.authorization || ''

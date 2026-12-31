@@ -4,7 +4,7 @@
  */
 
 import { randomUUID } from 'node:crypto'
-import { assertSafeOutboundUrl, verifyInboundAuth } from '../security/ssrf.mjs'
+import { assertSafeOutboundUrl, assertSafeOutboundUrlWithDns, verifyInboundAuth } from '../security/ssrf.mjs'
 
 export const A2A_VERSION = '1.0'
 export const AGENT_CARD_PATH = '/.well-known/agent-card.json'
@@ -78,7 +78,8 @@ export function validateAgentCard(card) {
  * @returns {string}
  */
 export function formatSseEvent(eventType, data) {
-  return `event: ${eventType}\ndata: ${JSON.stringify(data)}\n\n`
+  const safeType = String(eventType ?? 'message').replace(/[\r\n]+/g, ' ').trim() || 'message'
+  return `event: ${safeType}\ndata: ${JSON.stringify(data)}\n\n`
 }
 
 /**
@@ -130,8 +131,12 @@ export class A2ATaskStore {
     if (!t) throw new Error(`Task not found: ${taskId}`)
     const now = new Date().toISOString()
     t.status = { state, timestamp: now, ...(message ? { message } : {}) }
+    if (t.transitions.length >= 200) t.transitions.shift()
     t.transitions.push({ state, timestamp: now })
-    if (message) t.history.push(message)
+    if (message) {
+      if (t.history.length >= 200) t.history.shift()
+      t.history.push(message)
+    }
     return structuredClone(t)
   }
 
@@ -144,6 +149,7 @@ export class A2ATaskStore {
       parts: Array.isArray(artifact.parts) ? artifact.parts : [{ kind: 'text', text: String(artifact.text ?? '') }],
       ...(artifact.metadata ? { metadata: artifact.metadata } : {}),
     }
+    if (t.artifacts.length >= 200) t.artifacts.shift()
     t.artifacts.push(item)
     return structuredClone(item)
   }
@@ -168,17 +174,28 @@ function readRequestBody(req, maxBytes = 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = []
     let total = 0
+    let settled = false
     req.on('data', (chunk) => {
+      if (settled) return
       total += chunk.length
       if (total > maxBytes) {
+        settled = true
+        req.pause()
         reject(new Error('Payload too large'))
-        req.destroy()
         return
       }
       chunks.push(chunk)
     })
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
-    req.on('error', reject)
+    req.on('end', () => {
+      if (settled) return
+      settled = true
+      resolve(Buffer.concat(chunks).toString('utf8'))
+    })
+    req.on('error', (err) => {
+      if (settled) return
+      settled = true
+      reject(err)
+    })
   })
 }
 
@@ -247,25 +264,23 @@ export function createA2AServerHandler(options) {
       })
     }
 
-    // 3. Optional Bearer/HMAC auth
+    // 3. Optional Bearer/HMAC auth (fail-closed when auth is configured)
     if (options.auth?.getSecret) {
       const secret = await options.auth.getSecret()
-      if (secret) {
-        const authRes = verifyInboundAuth(
-          {
-            authorization: String(req.headers.authorization || ''),
-            signature: String(req.headers['x-dsh-signature'] || ''),
-            rawBody,
-          },
-          { secret, mode: options.auth.mode || 'either' }
-        )
-        if (!authRes.ok) {
-          return sendJson(res, 401, {
-            jsonrpc: '2.0',
-            id: null,
-            error: { code: -32001, message: `Unauthorized (${authRes.reason})` },
-          })
-        }
+      const authRes = verifyInboundAuth(
+        {
+          authorization: String(req.headers.authorization || ''),
+          signature: String(req.headers['x-dsh-signature'] || ''),
+          rawBody,
+        },
+        { secret, mode: options.auth.mode || 'either', required: options.auth.required !== false }
+      )
+      if (!authRes.ok) {
+        return sendJson(res, 401, {
+          jsonrpc: '2.0',
+          id: null,
+          error: { code: -32001, message: `Unauthorized (${authRes.reason})` },
+        })
       }
     }
 
@@ -454,18 +469,19 @@ export class A2AClient {
    * @param {string} baseUrl
    */
   async discoverAgentCard(baseUrl) {
-    const safeBase = assertSafeOutboundUrl(baseUrl, {
+    const safeBase = await assertSafeOutboundUrlWithDns(baseUrl, {
       allowLoopback: this.allowLoopback,
       allowedHosts: this.allowedHosts,
     })
     const cardUrl = new URL(AGENT_CARD_PATH, safeBase).toString()
-    assertSafeOutboundUrl(cardUrl, {
+    await assertSafeOutboundUrlWithDns(cardUrl, {
       allowLoopback: this.allowLoopback,
       allowedHosts: this.allowedHosts,
     })
 
     const res = await this.fetchImpl(cardUrl, {
       method: 'GET',
+      redirect: 'error',
       headers: {
         accept: 'application/json',
         'a2a-version': A2A_VERSION,
@@ -490,7 +506,7 @@ export class A2AClient {
    * @param {{ credentialRef?: string }} [opts]
    */
   async rpcCall(endpointUrl, method, params, opts = {}) {
-    const safeUrl = assertSafeOutboundUrl(endpointUrl, {
+    const safeUrl = await assertSafeOutboundUrlWithDns(endpointUrl, {
       allowLoopback: this.allowLoopback,
       allowedHosts: this.allowedHosts,
     })
@@ -506,6 +522,7 @@ export class A2AClient {
 
     const res = await this.fetchImpl(safeUrl.toString(), {
       method: 'POST',
+      redirect: 'error',
       headers,
       body: JSON.stringify({
         jsonrpc: '2.0',

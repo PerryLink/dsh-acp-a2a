@@ -103,6 +103,7 @@ export function apply(ctx, config = {}) {
           ? {
               getSecret: () => resolveCredentialRef(config.authCredentialRef),
               mode: config.authMode || 'either',
+              required: true,
             }
           : overrides.auth,
       })
@@ -176,6 +177,14 @@ export function apply(ctx, config = {}) {
       )
       servers.clear()
     },
+  }
+
+  if (typeof ctx?.provide === 'function') {
+    try {
+      ctx.provide('acpA2a', service)
+    } catch {
+      // Service may already be provided
+    }
   }
 
   if (typeof ctx?.effect === 'function') {
