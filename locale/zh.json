@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ACP / A2A 双协议桥",
+    "description": "零依赖 Zed ACP（stdio JSON-RPC）与 A2A v1.0.1 双协议运行时桥接：内置 DNS 级 SSRF 防护、SSE 注入防护与 Fail-Closed 鉴权。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

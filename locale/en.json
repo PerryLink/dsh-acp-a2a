@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ACP / A2A Bridge",
+    "description": "Zero-dependency Zed ACP stdio and A2A v1.0.1 runtime bridge for DeepSeek Harness with DNS SSRF guards, SSE framing safety, and Fail-Closed auth.",
+    "detail": "docs/MARKET-en.md"
+  }
+}
