@@ -4,7 +4,7 @@
 
 **Connectez DeepSeek Harness à Zed (ACP stdio) et aux réseaux multi-agents (A2A v1.0.1) — zéro dépendance, garde SSRF avec DNS et authentification fail-closed en temps constant.**
 
-Version actuelle `v0.1.2` · `DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+Version actuelle `v0.1.3` · `DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · **Français** · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
