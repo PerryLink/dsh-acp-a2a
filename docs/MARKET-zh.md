@@ -57,3 +57,9 @@ dsh plugin --profile <name> add dsh-acp-a2a
 | `allowedHosts` | `[]` | 可选出站域名白名单 |
 | `authCredentialRef` | `undefined` | 入站鉴权凭据引用（仅接受 `${credential:REF}`） |
 | `authMode` | `either` | 入站鉴权方式：`bearer` / `hmac` / `either` |
+
+## 安全与隐私边界
+
+- **DNS 级出站 SSRF 防护**：`A2AClient` 每次发现 AgentCard 与发起 RPC 均通过 `assertSafeOutboundUrlWithDns` 校验并设置 `redirect: 'error'`，阻断私网 IPv4/IPv6、十六进制 IPv4-mapped IPv6（`::ffff:xxxx:xxxx`）、云元数据 `169.254.169.254` 及非 HTTPS 外链。
+- **拒绝明文密钥与 Fail-Closed 鉴权**：配置层强制校验 `${credential:REF}` 引用格式（交 `dsh-keyseam` 在运行时注水），拒绝明文 Bearer Token；入站鉴权采用 `crypto.timingSafeEqual` 常量时间比对并在空密钥或签名失效时直接拒绝。
+- **回环默认绑定与防 DoS**：A2A HTTP 服务端默认仅监听 `127.0.0.1` 随机空闲端口；`transitions` / `history` / `artifacts` 各自上限 200 条，超限请求体立即暂停流并返回 413，SSE 事件字段剥离 `\r` / `\n`。

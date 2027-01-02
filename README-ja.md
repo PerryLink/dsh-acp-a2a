@@ -1,23 +1,24 @@
 <div align="center">
 
-# `dsh-acp-a2a`
+# dsh-acp-a2a
 
 **DeepSeek Harness を Zed（ACP stdio）およびマルチエージェント網（A2A v1.0.1）へ接続——ゼロ依存、DNS 解決付き SSRF 防御、Fail-Closed 定数時間認証。**
 
+現在バージョン `v0.1.2` · `DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · **日本語** · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-`DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+</div>
 
-```bash
-dsh plugin --profile <name> add dsh-acp-a2a
-```
+<!-- automd:compat -->
+> 互換性：DSH `^0.4.1-alpha.1`（PTC 既定モード対応） · Node `^24.22.3 || >=26.13.1` · `Apache-2.0` · サードパーティ実行時依存ゼロ
+<!-- /automd:compat -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-acp-a2a-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dsh-acp-a2a-flow-light.svg">
   <img alt="dsh-acp-a2a ACP + A2A v1.0.1 デュアルプロトコル構成図" src="docs/assets/dsh-acp-a2a-flow-light.svg" width="100%">
 </picture>
-
-</div>
 
 ## なぜ `dsh-acp-a2a` が必要か？
 

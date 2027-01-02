@@ -57,3 +57,9 @@ dsh plugin --profile <name> add dsh-acp-a2a
 | `allowedHosts` | `[]` | Optional outbound domain allowlist |
 | `authCredentialRef` | `undefined` | Inbound secret reference (`${credential:REF}` only) |
 | `authMode` | `either` | Inbound auth mode: `bearer`, `hmac`, or `either` |
+
+## Security & Privacy Boundaries
+
+- **DNS-level outbound SSRF protection**: Every `A2AClient` AgentCard discovery and RPC request runs `assertSafeOutboundUrlWithDns` with `redirect: 'error'`, blocking private IPv4/IPv6 ranges, hex IPv4-mapped IPv6 (`::ffff:xxxx:xxxx`), cloud metadata (`169.254.169.254`), and non-HTTPS targets.
+- **No plaintext secrets & Fail-Closed auth**: Configuration enforces `${credential:REF}` references hydrated by `dsh-keyseam` at runtime and rejects plaintext Bearer tokens; inbound verification uses `crypto.timingSafeEqual` and fails closed on empty or invalid credentials.
+- **Loopback bind default & DoS caps**: The A2A HTTP server binds to `127.0.0.1` on an ephemeral port by default; `transitions`, `history`, and `artifacts` are capped at 200 entries each, oversized bodies return 413 immediately, and SSE fields strip `\r` / `\n`.

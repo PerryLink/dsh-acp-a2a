@@ -1,23 +1,24 @@
 <div align="center">
 
-# `dsh-acp-a2a`
+# dsh-acp-a2a
 
 **Conecta DeepSeek Harness con Zed (ACP stdio) y redes multi-agente (A2A v1.0.1) — cero dependencias, guardia SSRF con DNS y autenticación fail-closed en tiempo constante.**
 
+Versión actual `v0.1.2` · `DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · **Español** · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-`DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+</div>
 
-```bash
-dsh plugin --profile <name> add dsh-acp-a2a
-```
+<!-- automd:compat -->
+> Compatibilidad: DSH `^0.4.1-alpha.1` (alineado con el modo PTC predeterminado) · Node `^24.22.3 || >=26.13.1` · `Apache-2.0` · Cero dependencias de ejecución de terceros
+<!-- /automd:compat -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-acp-a2a-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dsh-acp-a2a-flow-light.svg">
   <img alt="Arquitectura de protocolo dual ACP + A2A v1.0.1 de dsh-acp-a2a" src="docs/assets/dsh-acp-a2a-flow-light.svg" width="100%">
 </picture>
-
-</div>
 
 ## ¿Por qué `dsh-acp-a2a`?
 

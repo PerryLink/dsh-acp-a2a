@@ -1,23 +1,24 @@
 <div align="center">
 
-# `dsh-acp-a2a`
+# dsh-acp-a2a
 
 **DeepSeek Harness를 Zed(ACP stdio) 및 멀티 에이전트 네트워크(A2A v1.0.1)에 연결 — 무의존성, DNS 기반 SSRF 방어, Fail-Closed 상수 시간 인증.**
 
+현재 버전 `v0.1.2` · `DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · **한국어** · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-`DSH ^0.4.1-alpha.1` · `Node ^24.22.3 || >=26.13.1` · `Zero Runtime Deps` · `Apache-2.0`
+</div>
 
-```bash
-dsh plugin --profile <name> add dsh-acp-a2a
-```
+<!-- automd:compat -->
+> 호환성: DSH `^0.4.1-alpha.1`(PTC 기본 모드 정렬) · Node `^24.22.3 || >=26.13.1` · `Apache-2.0` · 서드파티 런타임 의존성 없음
+<!-- /automd:compat -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-acp-a2a-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dsh-acp-a2a-flow-light.svg">
   <img alt="dsh-acp-a2a ACP + A2A v1.0.1 듀얼 프로토콜 아키텍처" src="docs/assets/dsh-acp-a2a-flow-light.svg" width="100%">
 </picture>
-
-</div>
 
 ## 왜 `dsh-acp-a2a`가 필요한가요?
 
